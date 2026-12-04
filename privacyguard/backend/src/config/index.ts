@@ -1,4 +1,6 @@
 import 'dotenv/config';
+import os from 'os';
+import path from 'path';
 
 const isVercel = Boolean(process.env.VERCEL);
 
@@ -31,7 +33,7 @@ export const config = {
   },
 
   upload: {
-    dir: process.env.UPLOAD_DIR || './uploads',
+    dir: process.env.UPLOAD_DIR || (isVercel ? path.join(os.tmpdir(), 'privacyguard-uploads') : './uploads'),
     maxFileSizeMB: parseInt(process.env.MAX_FILE_SIZE_MB || '25', 10),
   },
 

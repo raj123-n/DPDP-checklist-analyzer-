@@ -16,6 +16,9 @@ import { logger } from './utils/logger';
 
 const app = express();
 
+// Trust Vercel / reverse-proxy X-Forwarded-For headers for rate limiting
+app.set('trust proxy', 1);
+
 // ── Security headers ──────────────────────────────────────────────
 app.use(
   helmet({
@@ -86,7 +89,7 @@ if (config.isDevelopment) {
 }
 
 // ── Ensure upload directories exist ──────────────────────────────
-const baseUploadDir = process.env.VERCEL ? '/tmp/uploads' : config.upload.dir;
+const baseUploadDir = config.upload.dir;
 const uploadDirs = [
   baseUploadDir,
   path.join(baseUploadDir, 'logos'),

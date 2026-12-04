@@ -1,12 +1,4 @@
-const path = require('path');
-
-let appModule;
-try {
-  appModule = require(path.join(__dirname, '..', 'privacyguard', 'backend', 'dist', 'server.js'));
-} catch (err) {
-  console.error('Failed to load PrivacyGuard backend server bundle:', err);
-  throw err;
-}
+const appModule = require('../privacyguard/backend/dist/server.js');
 
 const app = appModule.app || appModule.default || appModule;
 const ensureInitialized = appModule.ensureInitialized;

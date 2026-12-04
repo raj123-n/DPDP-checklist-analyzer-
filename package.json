@@ -1,0 +1,9 @@
+{
+  "name": "privacyguard-dpdp-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PrivacyGuard — DPDP Compliance, Statutory Auditor, Cybersecurity Lab & Network Defense Platform",
+  "scripts": {
+    "build": "cd privacyguard/backend && npm install --no-audit --no-fund && npm run build && npm prune --omit=dev && cd ../frontend && npm install --no-audit --no-fund && npm run build"
+  }
+}

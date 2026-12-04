@@ -12,11 +12,20 @@ import {
 } from './organizations.controller';
 import multer from 'multer';
 import path from 'path';
+import fs from 'fs';
 import { config } from '../../config';
 import { v4 as uuidv4 } from 'uuid';
 
+const logoDir = path.join(config.upload.dir, 'logos');
 const storage = multer.diskStorage({
-  destination: config.upload.dir + '/logos',
+  destination: (_req, _file, cb) => {
+    try {
+      if (!fs.existsSync(logoDir)) fs.mkdirSync(logoDir, { recursive: true });
+      cb(null, logoDir);
+    } catch (err) {
+      cb(err as Error, logoDir);
+    }
+  },
   filename: (_req, file, cb) => {
     const ext = path.extname(file.originalname);
     cb(null, `logo-${uuidv4()}${ext}`);
