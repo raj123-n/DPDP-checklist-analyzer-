@@ -1,0 +1,17 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "version": 2,
+  "buildCommand": "cd privacyguard/backend && npm install --no-audit --no-fund && npm run build && cd ../frontend && npm install --no-audit --no-fund && npm run build",
+  "outputDirectory": "privacyguard/frontend/dist",
+  "functions": {
+    "api/index.js": {
+      "includeFiles": "privacyguard/backend/{dist,node_modules}/**",
+      "maxDuration": 30
+    }
+  },
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/index" },
+    { "source": "/health", "destination": "/api/index" },
+    { "source": "/((?!api/).*)", "destination": "/index.html" }
+  ]
+}
